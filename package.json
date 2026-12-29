@@ -1,0 +1,44 @@
+{
+  "name": "json-render-rex",
+  "version": "0.1.0",
+  "description": "Generative UI for Rex clients: render agent-authored JSON specs into Rex sessions, windows, and blocks",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "json-render-rex": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx 'test/*.test.ts'",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "rex",
+    "generative-ui",
+    "json-render",
+    "agents",
+    "terminal"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@json-render/core": "^0.24.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
